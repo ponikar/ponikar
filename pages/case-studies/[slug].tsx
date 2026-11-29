@@ -1,6 +1,7 @@
 import type { GetStaticPaths, GetStaticProps, NextPage } from "next";
 import Head from "next/head";
 import Link from "next/link";
+import EventPipeline from "../../src/components/EventPipeline";
 import Footer from "../../src/components/Footer";
 import { caseStudies, CaseStudy } from "../../src/content/case-studies";
 
@@ -34,6 +35,14 @@ const CaseStudyPage: NextPage<Props> = ({ study }) => (
                 {paragraph}
               </p>
             ))}
+            {section.diagram === "event-pipeline" ? <EventPipeline /> : null}
+            {section.items ? (
+              <ul className="points">
+                {section.items.map((item) => (
+                  <li key={item.slice(0, 32)}>{item}</li>
+                ))}
+              </ul>
+            ) : null}
           </div>
         ))}
       </article>
