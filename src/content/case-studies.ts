@@ -101,6 +101,65 @@ export const caseStudies: CaseStudy[] = [
     ],
   },
   {
+    slug: "building-the-huddle01-mobile-app",
+    title: "Building Huddle01's mobile app",
+    summary:
+      "What I worked on across Huddle01's React Native apps and the backend behind them: startup time, crashes, native modules, payments and releases.",
+    when: "2024 to 2026",
+    sections: [
+      {
+        paragraphs: [
+          "Huddle01 is a WebRTC video conferencing app for the web3 community. I joined as a Founding Engineer in June 2024 to work on mobile, and I worked directly with a founder. Later I led a team of three mobile engineers while staying hands-on across web, backend and payments. Huddle01 Meet, the main app, reached more than 100,000 downloads across Android and iOS.",
+        ],
+      },
+      {
+        heading: "What was wrong",
+        paragraphs: [
+          "A meeting app gets judged in the first few seconds. Is it open yet? Does it hold up? Can I pay without friction? When I started working on it, the Android app took about 30 seconds to boot, crash-free sessions were somewhere around 60 to 70 percent, and payments were not a smooth part of the experience on either platform. Each of those cost us users before a meeting even began.",
+        ],
+      },
+      {
+        heading: "Getting the app open",
+        paragraphs: [
+          "The Android boot path went from about 30 seconds to about 200 ms. I got there by rethinking how the app initialises and what has to finish before the first screen. That is the time to open the app, not the full time to join a meeting. Around the same time I updated outdated libraries and migrated the app to React Native's New Architecture.",
+        ],
+      },
+      {
+        heading: "Crashes",
+        paragraphs: [
+          "I investigated production crashes and fixed them, and I owned releases and incident response for the mobile apps. Crash-free sessions went from roughly 60 to 70 percent to about 99.99 percent.",
+        ],
+      },
+      {
+        heading: "Where React Native was not enough",
+        paragraphs: [
+          "Most of the app was React Native, but realtime audio and video needed the platform. I wrote native modules in Kotlin and Swift for audio, built Picture-in-Picture, and wrote Objective-C and Metal code for video processing. For FarHouse, a realtime social spaces app that passed 50,000 downloads, I built the native audio and push notifications.",
+          "In the Huddle01 React Native app I also used Solana web3.js, ethers.js and React Query.",
+        ],
+      },
+      {
+        heading: "Payments, across the app and the backend",
+        paragraphs: [
+          "Payments were one of the biggest gaps. I built them end to end. On iOS the app uses Apple in-app purchases. On Android it uses Stripe, not Google Play Billing. The backend handles the webhooks and validates receipts.",
+          "A purchase touches a store, a payment provider and our backend, and each of them can report the same event twice, late or out of order. So the backend handles events idempotently, ignores duplicates and retries failures, so a repeated event does not apply twice.",
+        ],
+      },
+      {
+        heading: "Shipping",
+        paragraphs: [
+          "I set up GitHub Actions and Fastlane to build, sign and release the Android and iOS apps, and CodePush to send JavaScript updates without a new store release. I don't have a measured number for the time this saved.",
+        ],
+      },
+      {
+        heading: "Working with the team and users",
+        paragraphs: [
+          "With three mobile engineers, my job was to break the work into tasks, review pull requests, and coordinate with design, product and backend. I used tRPC for the product and backend APIs I worked on, and I maintained Huddle01's React RTC SDK, including support for Huddle01's dRTC infrastructure through declarative React patterns.",
+          "I also sat in user interviews, answered user questions and shipped features people asked for. That is how most of the problems above showed up in the first place.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "learning-a-sales-pipeline-from-the-inside",
     title: "Learning a sales pipeline from the inside",
     summary:
