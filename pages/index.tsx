@@ -117,15 +117,15 @@ const Home: NextPage = () => {
   return (
     <>
       <Head>
-        <title>Darshan Ponikar, forward deployed engineer</title>
+        <title>Darshan Ponikar, product engineer for AI agents and backend systems</title>
         <meta
           name="description"
-          content="Forward deployed engineer. I work close to the people who have the problem and build the backend, product and agents to solve it."
+          content="Product engineer, forward deployed. I build AI agents and the backend systems under them: LLM workflows, evaluation, guardrails, observability and event-driven pipelines."
         />
-        <meta property="og:title" content="Darshan Ponikar, forward deployed engineer" />
+        <meta property="og:title" content="Darshan Ponikar, product engineer for AI agents and backend systems" />
         <meta
           property="og:description"
-          content="Where I have worked, what I shipped there, and the backend and agent projects I build on my own."
+          content="Where I have worked, how the systems are built, and the backend and agent projects I build on my own."
         />
         <meta property="og:site_name" content="Darshan Ponikar" />
         <meta property="og:type" content="website" />
@@ -142,12 +142,13 @@ const Home: NextPage = () => {
         <header className="hero">
           <h1>Darshan Ponikar</h1>
           <p className="lede">
-            I started out building products, became a founding engineer, and now work as a forward deployed engineer. I
-            work close to the people who have the problem, figure out what they need, and build the backend, product
-            and agents to solve it.
+            I&apos;m a product engineer who builds AI agents and the backend systems they run on. I started out building
+            products, became a founding engineer, and now work forward deployed: close to the people who have the
+            problem, working out what they need, and building it.
           </p>
           <p className="sub">
-            Five years, mostly at venture-backed startups, across mobile, web and backend.
+            Five years, mostly at venture-backed startups. What I care about most: LLM workflows, AI evaluation,
+            guardrails, observability, and event-driven backend systems that stay correct under load.
           </p>
           <ul className="contact">
             <li>
@@ -187,25 +188,69 @@ const Home: NextPage = () => {
               sat next to the sales reps, talked to them every day, and worked out with them and the London engineers how
               ownership should be decided.
             </p>
-            <ul className="points">
-              <li>
-                Led the build of one shared, AI-enabled CRM that records every call, email and meeting from every team,
-                so ownership is visible while the deal is still open. <strong>20+ sales teams, 200+ people</strong> use it.
-              </li>
-              <li>
-                AI agents on Claude and OpenAI read each interaction, match it to the right broker, client and deal, and
-                work out attribution. <strong>2,000+ emails a day</strong>, tuned for cost and latency with batching,
-                caching and cheaper-model routing.
-              </li>
-              <li>
-                Merged <strong>four HubSpot portals</strong> into one workspace and removed{" "}
-                <strong>12,000+ duplicate records</strong>.
-              </li>
-              <li>
-                Access is enforced on the server, and ownership history can&apos;t be deleted because a database
-                trigger blocks it.
-              </li>
-            </ul>
+            <div className="part">
+              <h4>The agent</h4>
+              <ul className="points">
+                <li>
+                  Built one shared, agentic CRM that replaced HubSpot for <strong>20+ sales teams, 200+ people</strong>.
+                  An event-driven agent turns Gmail, Calendar and dialer events into ownership decisions for each broker.
+                </li>
+                <li>
+                  <strong>Architecture:</strong> a deterministic workflow with LLM classification steps. The models
+                  classify and plain rules decide, so every ownership change is reproducible and can be audited.
+                </li>
+                <li>
+                  <strong>Model routing:</strong> two models in production, Claude Haiku 5.5 for reply sentiment and
+                  follow-up dates and Claude Sonnet 5.5 for sender type, with a fallback model and a no-model path for
+                  trivial replies. Built on the Vercel AI SDK with schema-validated structured output.
+                </li>
+                <li>
+                  <strong>Context engineering and tool use:</strong> quoted email history is stripped, inputs are
+                  length-capped, and a cached sender-website lookup feeds the prompt, with a 30-day TTL when found and
+                  negative caching when missing.
+                </li>
+                <li>
+                  <strong>Guardrails:</strong> schema validation, a groundedness check that verifies each evidence quote
+                  against the new reply, bounds-checked dates, prompt-injection defence, a timeout with one retry, and a
+                  fail-safe default that keeps known partners locked when the model fails.
+                </li>
+                <li>
+                  <strong>Human in the loop:</strong> unmatched calls go to review and contributor changes become admin
+                  tasks, so the agent never has the last word on a disputed deal.
+                </li>
+                <li>
+                  <strong>AI evaluation and observability:</strong> Claude browser agents drive the real UI through
+                  scripted scenarios and report pass or fail with evidence, next to unit tests for the guardrails. AI
+                  telemetry is tagged by function and workspace with email text left out, every decision stores a reason
+                  and an evidence quote, and cron jobs run under Sentry monitors.
+                </li>
+              </ul>
+            </div>
+
+            <div className="part">
+              <h4>The system around it</h4>
+              <ul className="points">
+                <li>
+                  <strong>Reliability:</strong> idempotent receipts keyed by event id and request hash, per-workspace
+                  Postgres advisory locks, versioned writes, an outbox, retries with exponential backoff, a dead-letter
+                  queue and hourly reconciliation. Access is enforced on the server, and ownership history can&apos;t be
+                  deleted because a database trigger blocks it.
+                </li>
+                <li>
+                  Merged <strong>four HubSpot portals</strong> into one workspace and removed{" "}
+                  <strong>12,000+ duplicate records</strong>.
+                </li>
+                <li>
+                  Contributed Go services to Atlas, Corgi&apos;s insurance platform: payment plans with refunds,
+                  certificate issuing, and partner API keys with webhooks.
+                </li>
+                <li>
+                  Debugged a 33-minute Atlas-to-CRM sync lag from CloudWatch logs and job tables, and fixed the recovery
+                  job with a dead-letter path and a separate retry lane. Deployed the CRM on AWS with Docker Compose
+                  behind Traefik, versioned images, a backup before every deploy and one-command rollback.
+                </li>
+              </ul>
+            </div>
           </Entry>
 
           <Entry
@@ -240,10 +285,6 @@ const Home: NextPage = () => {
                   Built payments end to end: Apple in-app purchases on iOS and Stripe on Android, with webhooks, receipt
                   validation, idempotency and retry handling.
                 </li>
-                <li>
-                  Migrated the app to React Native&apos;s New Architecture, wrote native modules in Kotlin and Swift for
-                  audio, and maintained the React RTC SDK.
-                </li>
               </ul>
             </div>
 
@@ -268,15 +309,22 @@ const Home: NextPage = () => {
                   <strong>1M+ events a day</strong>, with peaks around <strong>500 to 600 events a second</strong>.
                 </li>
                 <li>
-                  Replaced a monolithic event server that couldn&apos;t keep up and failed as one unit with independent
-                  services and Bun workers, so database writes, broadcasts and ranking stopped blocking ingestion.
+                  <strong>Architecture:</strong> replaced a monolithic event server that failed as one unit with an
+                  event-driven pipeline on Redis Streams. Consumer groups, at-least-once delivery and idempotent
+                  consumers let ingestion, parsing, database writes and ranking scale and fail on their own.
                 </li>
                 <li>
-                  Parsing and enrichment stay under <strong>7 ms at p95</strong>. Token ranking finishes under about{" "}
-                  <strong>400 ms at p95</strong>.
+                  <strong>Backpressure:</strong> a bounded Bun worker pool with a capped queue, task timeouts and
+                  supervised restarts, so a burst degrades visibly and one stuck task can&apos;t exhaust memory.
                 </li>
                 <li>
-                  Idempotent processing, duplicate protection, replay and backfill, heartbeats and alerts. About{" "}
+                  <strong>Hot and cold paths:</strong> per-event work does no I/O. Enrichment, spam filtering and scoring
+                  run in cold workers with TTL caches, and ClickHouse takes batched inserts. Parsing stays under{" "}
+                  <strong>7 ms at p95</strong> and token ranking under about <strong>400 ms at p95</strong>.
+                </li>
+                <li>
+                  <strong>Reliability and observability:</strong> idempotent processing, duplicate protection,
+                  deterministic replay and backfill, heartbeats, structured logs and Slack and SMS alerts. About{" "}
                   <strong>99% uptime</strong>, and incidents recovered in roughly 30 to 45 minutes.
                 </li>
                 <li>
@@ -296,12 +344,15 @@ const Home: NextPage = () => {
             place="One of the first three engineers"
           >
             <p className="story">
-              Nintee was an AI app for building better habits and wellbeing. I led mobile and worked directly with a
-              founder, from the first codebase to the Android and iOS launch.
+              Nintee was an AI app for building better habits and wellbeing. I worked directly with a founder, from the
+              first codebase to the Android and iOS launch, and prototyped the agent side.
             </p>
             <ul className="points">
-              <li>Built the React Native and Expo app, plus its design system, from Figma designs.</li>
-              <li>Shipped chat and feeds on Stream, and prototyped early agent features: RAG, tool calling and generative UI.</li>
+              <li>
+                Prototyped tool-calling and text-to-action workflows that turn a natural-language request into a
+                structured product action, and a block-based generative UI where agent output maps to reusable components.
+              </li>
+              <li>Prototyped RAG and vector retrieval to ground agents in user and product context.</li>
               <li>
                 Delivered <strong>3 to 4 working prototypes in two months</strong> so the team could test directions
                 before committing.
@@ -317,8 +368,8 @@ const Home: NextPage = () => {
             when="2021 to Sep 2023"
           >
             <p className="story">
-              Where I learned to ship for someone else. I built React Native, React and TypeScript apps for fintech and
-              consumer clients, working directly with each client on what they needed.
+              Where I learned to ship for someone else. I built production TypeScript, React and mobile features for
+              fintech and consumer clients, working directly with each client on what they needed.
             </p>
           </Entry>
         </section>
