@@ -37,95 +37,62 @@ const Entry = ({ logo, company, href, role, when, place, children }: EntryProps)
 
 const projects = [
   {
-    title: "Picknick",
-    when: "Nov 2026",
-    href: "https://github.com/ponikar/picknick.ios",
-    text: "On-device photo search for iOS. It indexes your library with MobileCLIP embeddings, Vision labels and offline place names in one SQLite file, and searches by meaning, like \"dog on a beach\". Nothing leaves the phone.",
-    stack: "Swift, Core ML, MobileCLIP, SQLite",
-  },
-  {
-    title: "Video generation pipeline",
+    title: "AttentionSpam",
     when: "Jun to Aug 2026",
     href: "https://github.com/ponikar/vide-gen-pipeline",
-    text: "An AI agent hands over a JSON file and gets a finished short-form video back: Kokoro voices (cloned or blended), captions or chat bubbles over footage, one FFmpeg pass. A queue-backed server stores it, and an API posts reels to Instagram.",
+    text: "A growth tool. Give it a product page and it finds the audience, writes and scores the hooks, renders a short video and posts it as a reel on Instagram.",
     stack: "TypeScript, Kokoro TTS, FFmpeg, Supabase, Postgres",
-  },
-  {
-    title: "Audit Reliability Lab",
-    when: "Jul 2026",
-    href: "https://github.com/ponikar/elm-eval",
-    text: "Can an AI agent be trusted to audit supplier compliance? It grades every finding against human-verified cases with a deterministic matcher, no LLM judge, and blocks agent versions that regress.",
-    stack: "TypeScript, Gemini",
   },
   {
     title: "AI Buyer Watchdog",
     when: "Sep to Oct 2026",
     href: "https://github.com/ponikar/hack",
-    text: "Uptime monitoring, but for AI shoppers. Give it a store URL and it replays the journeys AI buyers attempt in a headless browser, then shows the exact step where each one fails.",
+    text: "Finds where AI shopping agents get blocked on online stores. It started at a London hackathon, then I tested it on 23 stores and brought the false alarms from 32% to 21%.",
     stack: "TypeScript, Node, Playwright, Postgres, pg-boss",
+  },
+  {
+    title: "Picknick",
+    when: "Nov 2026",
+    href: "https://github.com/ponikar/picknick.ios",
+    text: "Photo search for iOS which runs fully on the phone. You can type something like \"dog on a beach\" and it finds the photo, nothing leaves the device.",
+    stack: "Swift, Core ML, MobileCLIP, SQLite",
+  },
+  {
+    title: "Audit Reliability Lab",
+    when: "Jul 2026",
+    href: "https://github.com/ponikar/elm-eval",
+    text: "Checks if an AI agent can be trusted to audit supplier compliance. It compares every finding with cases a human has verified, and blocks the new version of the agent if it got worse.",
+    stack: "TypeScript, Gemini",
   },
   {
     title: "Phone for AI Agent",
     when: "Jun 2026",
     href: "https://github.com/ponikar/phone-for-ai-agent",
-    text: "Gives an AI agent a real Android phone. An Android app performs taps and swipes through the Accessibility Service, and a Node.js server relays commands over WebSocket. 32 GitHub stars.",
+    text: "Gives an AI agent a real Android phone, so it can tap and swipe on its own.",
     stack: "Kotlin, Node.js, WebSocket",
   },
   {
     title: "Tool-calling agent over RAG",
     when: "Nov 2025",
     href: "https://github.com/ponikar/rag-pipeline-poc",
-    text: "A small agent that shortlists candidates. It writes its own search query, calls a search tool over PDFs embedded in a vector store, and answers only from what the tool returns.",
+    text: "A small agent which shortlists candidates from their PDFs. It writes its own search query and answers only from what it finds.",
     stack: "Bun, Vercel AI SDK, Gemini, Supabase",
   },
-];
-
-const path = [
-  {
-    word: "Product",
-    when: "2021 to Apr 2024",
-    roles: [
-      { title: "Software Engineer I", company: "GeekyAnts" },
-      { title: "Senior Software Engineer I", company: "Nintee" },
-    ],
-    note: "Built apps for clients, then led mobile from the first codebase at Nintee. I learned to take a design all the way to a launch.",
-  },
-  {
-    word: "Founding",
-    when: "Jun 2024 to Jul 2026",
-    roles: [{ title: "Founding Engineer", company: "Huddle01" }],
-    note: "Worked directly with a founder. Led three engineers on Meet, then owned Terminal's infrastructure and indexer.",
-  },
-  {
-    word: "Forward",
-    when: "Sep to Oct 2026",
-    roles: [{ title: "Member of Technical Staff", company: "Corgi" }],
-    note: "Sat beside the London sales team and built the CRM they needed. This is the work I want to do full time.",
-    next: true,
-  },
-];
-
-const pipeline = [
-  { step: "Chain events", detail: "pump.fun and PumpSwap" },
-  { step: "Parse and enrich", detail: "Bun workers" },
-  { step: "Store and cache", detail: "Postgres, ClickHouse, Redis" },
-  { step: "Rank tokens", detail: "refreshed about every 500 ms" },
-  { step: "Broadcast", detail: "WebSockets to the app" },
 ];
 
 const Home: NextPage = () => {
   return (
     <>
       <Head>
-        <title>Darshan Ponikar, product engineer for AI agents and backend systems</title>
+        <title>Darshan Ponikar, GTM systems and AI agents</title>
         <meta
           name="description"
-          content="Product engineer, forward deployed. I build AI agents and the backend systems under them: LLM workflows, evaluation, guardrails, observability and event-driven pipelines."
+          content="Software engineer working on GTM systems and AI agents. Lead routing, sales signals, CRM data and agents with guardrails, built next to the sales team."
         />
-        <meta property="og:title" content="Darshan Ponikar, product engineer for AI agents and backend systems" />
+        <meta property="og:title" content="Darshan Ponikar, GTM systems and AI agents" />
         <meta
           property="og:description"
-          content="Where I have worked, how the systems are built, and the backend and agent projects I build on my own."
+          content="Where I have worked, the sales systems and agents I built there, and the projects I build on my own."
         />
         <meta property="og:site_name" content="Darshan Ponikar" />
         <meta property="og:type" content="website" />
@@ -142,13 +109,12 @@ const Home: NextPage = () => {
         <header className="hero">
           <h1>Darshan Ponikar</h1>
           <p className="lede">
-            I&apos;m a product engineer who builds AI agents and the backend systems they run on. I started out building
-            products, became a founding engineer, and now work forward deployed: close to the people who have the
-            problem, working out what they need, and building it.
+            I&apos;m a software engineer, these days mostly working on GTM systems and AI agents. Recently I was at Corgi
+            (YC S24) in London, where I led the CRM which 200+ people moved to from HubSpot.
           </p>
           <p className="sub">
-            Five years, mostly at venture-backed startups. What I care about most: LLM workflows, AI evaluation,
-            guardrails, observability, and event-driven backend systems that stay correct under load.
+            Before that I was a founding engineer at Huddle01 for two years. I have been doing this for five years now,
+            mostly at small startups where you end up talking to the users yourself.
           </p>
           <ul className="contact">
             <li>
@@ -169,10 +135,6 @@ const Home: NextPage = () => {
 
         <section id="experience" aria-labelledby="experience-title">
           <h2 id="experience-title">Experience</h2>
-          <p className="section-intro">
-            Newest first. The pattern repeats: find the person with the problem, build something they actually use.
-          </p>
-
           <Entry
             logo="/logos/corgi.svg"
             company="Corgi"
@@ -181,75 +143,51 @@ const Home: NextPage = () => {
             when="Sep to Oct 2026"
             place="London, YC S24"
           >
-            <h4>Two months as a forward deployed engineer, in the London office.</h4>
-            <p className="story">
-              Corgi sells insurance to startups, and its sales teams each ran their own CRM. Several teams would work
-              the same broker, every one claimed the deal at close, and credit and commission got settled by argument. I
-              sat next to the sales reps, talked to them every day, and worked out with them and the London engineers how
-              ownership should be decided.
-            </p>
             <div className="part">
-              <h4>The agent</h4>
-              <ul className="points">
-                <li>
-                  Built one shared, agentic CRM that replaced HubSpot for <strong>20+ sales teams, 200+ people</strong>.
-                  An event-driven agent turns Gmail, Calendar and dialer events into ownership decisions for each broker.
-                </li>
-                <li>
-                  <strong>Architecture:</strong> a deterministic workflow with LLM classification steps. The models
-                  classify and plain rules decide, so every ownership change is reproducible and can be audited.
-                </li>
-                <li>
-                  <strong>Model routing:</strong> two models in production, Claude Haiku 5.5 for reply sentiment and
-                  follow-up dates and Claude Sonnet 5.5 for sender type, with a fallback model and a no-model path for
-                  trivial replies. Built on the Vercel AI SDK with schema-validated structured output.
-                </li>
-                <li>
-                  <strong>Context engineering and tool use:</strong> quoted email history is stripped, inputs are
-                  length-capped, and a cached sender-website lookup feeds the prompt, with a 30-day TTL when found and
-                  negative caching when missing.
-                </li>
-                <li>
-                  <strong>Guardrails:</strong> schema validation, a groundedness check that verifies each evidence quote
-                  against the new reply, bounds-checked dates, prompt-injection defence, a timeout with one retry, and a
-                  fail-safe default that keeps known partners locked when the model fails.
-                </li>
-                <li>
-                  <strong>Human in the loop:</strong> unmatched calls go to review and contributor changes become admin
-                  tasks, so the agent never has the last word on a disputed deal.
-                </li>
-                <li>
-                  <strong>AI evaluation and observability:</strong> Claude browser agents drive the real UI through
-                  scripted scenarios and report pass or fail with evidence, next to unit tests for the guardrails. AI
-                  telemetry is tagged by function and workspace with email text left out, every decision stores a reason
-                  and an evidence quote, and cron jobs run under Sentry monitors.
-                </li>
-              </ul>
+              <p className="story">
+                Corgi sells insurance to startups. Multiple sales teams were working on the same broker, and each one
+                claimed the lead when the deal closed, so the credit was settled by arguing. I was there for two months,
+                sitting next to the reps every day in the London office, and we worked out together who should own what.
+              </p>
+              <p className="story">
+                That became a custom CRM, which I led. It replaced HubSpot for 20+ sales teams and I onboarded around 200
+                people myself. In the beginning they kept saying the CRM was empty, and it turned out the emails and calls
+                were not getting linked to the deal.
+              </p>
             </div>
-
             <div className="part">
-              <h4>The system around it</h4>
-              <ul className="points">
-                <li>
-                  <strong>Reliability:</strong> idempotent receipts keyed by event id and request hash, per-workspace
-                  Postgres advisory locks, versioned writes, an outbox, retries with exponential backoff, a dead-letter
-                  queue and hourly reconciliation. Access is enforced on the server, and ownership history can&apos;t be
-                  deleted because a database trigger blocks it.
-                </li>
-                <li>
-                  Merged <strong>four HubSpot portals</strong> into one workspace and removed{" "}
-                  <strong>12,000+ duplicate records</strong>.
-                </li>
-                <li>
-                  Contributed Go services to Atlas, Corgi&apos;s insurance platform: payment plans with refunds,
-                  certificate issuing, and partner API keys with webhooks.
-                </li>
-                <li>
-                  Debugged a 33-minute Atlas-to-CRM sync lag from CloudWatch logs and job tables, and fixed the recovery
-                  job with a dead-letter path and a separate retry lane. Deployed the CRM on AWS with Docker Compose
-                  behind Traefik, versioned images, a backup before every deploy and one-command rollback.
-                </li>
-              </ul>
+              <h4>Lead routing</h4>
+              <p className="story">
+                The CRM looks at emails, meetings and calls, links each one to the right contact, company and deal, and
+                decides which team owns the broker. These signals come from Gmail, Calendar and 4 dialers (Aircall, Nooks,
+                Salesfinity and Trellus). The first team to work on a broker holds the lock until it expires, and nobody
+                can delete that history. Website leads come into the same place, earlier they were going into a Google
+                Sheet.
+              </p>
+            </div>
+            <div className="part">
+              <h4>The AI agent</h4>
+              <p className="story">
+                Claude reads the replies. Haiku picks up the sentiment and follow-up date, and Sonnet decides if the
+                sender is a partner, client, carrier or vendor. If we don&apos;t know the sender, it reads their company
+                website first. It can be wrong, so rules make the final call, and known partners stay locked even if the
+                model fails. It also has to quote the line it based the answer on, and there are checks for prompt
+                injection.
+              </p>
+            </div>
+            <div className="part">
+              <h4>Pipeline and CRM data</h4>
+              <p className="story">
+                Quotes from Atlas (Corgi&apos;s insurance platform) become deals, the stage follows the quote status and
+                each sales team gets an alert on Telegram. We had 4 HubSpot portals to move, and I cleaned up 12,000+
+                duplicate records on the way.
+              </p>
+              <p className="story">
+                Permissions were part of it as well, a team can see who owns an account but not the contact details of the
+                other teams. CRM emails were also getting flagged as spam because of the branding, so I led that
+                deliverability fix. And there were some Go services on Atlas, where I contributed to payment plans with
+                refunds, certificates and partner API keys.
+              </p>
             </div>
           </Entry>
 
@@ -262,76 +200,35 @@ const Home: NextPage = () => {
             place="Worked directly with a founder"
           >
             <div className="part">
-              <h4>Huddle01 Meet, full stack</h4>
+              <h4>Terminal</h4>
               <p className="story">
-                Huddle01 is a WebRTC video conferencing app for the web3 community. I started on the mobile app and
-                ended up leading three engineers, while staying hands-on across web, backend and payments. I sat in user
-                interviews and shipped what users asked for.
+                Terminal was mostly backend work, it&apos;s a realtime trading product on Solana and there were only two of
+                us on the backend side. I was looking after the indexer and the infra, which had to keep up with 1M+ events
+                a day (around 500 to 600 in a second when it gets busy). We built it in under three months.
               </p>
-              <ul className="points">
-                <li>
-                  Led a team of three: broke down the work, reviewed PRs, ran releases and handled incidents. Meet
-                  reached <strong>100,000+ downloads</strong> across Android and iOS.
-                </li>
-                <li>
-                  Cut Android app boot time from about <strong>30 seconds to about 200 ms</strong>, so people reach a
-                  live meeting faster.
-                </li>
-                <li>
-                  Fixed production crashes and took crash-free sessions from roughly <strong>60 to 70% up to about
-                  99.99%</strong>.
-                </li>
-                <li>
-                  Built payments end to end: Apple in-app purchases on iOS and Stripe on Android, with webhooks, receipt
-                  validation, idempotency and retry handling.
-                </li>
-              </ul>
+              <p className="story">
+                In the beginning one server was doing everything, so whenever one part got slow the rest was stuck behind
+                it. I split that into separate services with Redis Streams and Pub/Sub in between, and put a limit on the
+                parser queue because a burst of trades could fill up the memory (parsing is under 7 ms at p95). The trading
+                data was really slow to load as well, around 15 seconds, mostly because of missing indexes and things being
+                fetched one after another, and it came down to around 200 ms.
+              </p>
+              <p className="story">
+                Both of us were using AI agents for this, so the architecture and debugging notes are kept in the repo as
+                skills which Claude Code, Codex or OpenCode can pick up.
+              </p>
             </div>
-
             <div className="part">
-              <h4>Terminal, backend and infrastructure</h4>
+              <h4>Huddle01 Meet</h4>
               <p className="story">
-                Terminal is a realtime Solana trading and token-discovery product. New tokens appear faster than anyone
-                can read them, so the job was to surface the ones with live momentum and show trades with almost no
-                delay. I owned the infrastructure and the indexer behind it. We were two backend engineers and built it
-                in under three months by leaning hard on AI agents.
+                Meet is the video calling app. I started there on mobile and later I was leading 3 engineers, while doing
+                web, backend and payments as well (Apple in-app purchases on iOS and Stripe on Android). I was also sitting
+                in the user interviews, and a lot of what we shipped came from there.
               </p>
-              <ol className="flow" aria-label="How a Terminal event moves through the system">
-                {pipeline.map((item) => (
-                  <li key={item.step}>
-                    <b>{item.step}</b>
-                    <span>{item.detail}</span>
-                  </li>
-                ))}
-              </ol>
-              <ul className="points">
-                <li>
-                  <strong>1M+ events a day</strong>, with peaks around <strong>500 to 600 events a second</strong>.
-                </li>
-                <li>
-                  <strong>Architecture:</strong> replaced a monolithic event server that failed as one unit with an
-                  event-driven pipeline on Redis Streams. Consumer groups, at-least-once delivery and idempotent
-                  consumers let ingestion, parsing, database writes and ranking scale and fail on their own.
-                </li>
-                <li>
-                  <strong>Backpressure:</strong> a bounded Bun worker pool with a capped queue, task timeouts and
-                  supervised restarts, so a burst degrades visibly and one stuck task can&apos;t exhaust memory.
-                </li>
-                <li>
-                  <strong>Hot and cold paths:</strong> per-event work does no I/O. Enrichment, spam filtering and scoring
-                  run in cold workers with TTL caches, and ClickHouse takes batched inserts. Parsing stays under{" "}
-                  <strong>7 ms at p95</strong> and token ranking under about <strong>400 ms at p95</strong>.
-                </li>
-                <li>
-                  <strong>Reliability and observability:</strong> idempotent processing, duplicate protection,
-                  deterministic replay and backfill, heartbeats, structured logs and Slack and SMS alerts. About{" "}
-                  <strong>99% uptime</strong>, and incidents recovered in roughly 30 to 45 minutes.
-                </li>
-                <li>
-                  Packaged the architecture, debugging playbooks and replay scripts as repo-level skills, so Codex,
-                  OpenCode and Claude Code could pick up each other&apos;s work.
-                </li>
-              </ul>
+              <p className="story">
+                It crossed 100,000 downloads. Android used to take about 30 seconds to boot, which is around 200 ms now, and
+                crash-free sessions are at around 99.99%, earlier it was somewhere around 60 to 70%.
+              </p>
             </div>
           </Entry>
 
@@ -344,20 +241,10 @@ const Home: NextPage = () => {
             place="One of the first three engineers"
           >
             <p className="story">
-              Nintee was an AI app for building better habits and wellbeing. I worked directly with a founder, from the
-              first codebase to the Android and iOS launch, and prototyped the agent side.
+              Nintee was an AI app for building better habits. I was leading mobile there, from the first commit until it
+              was out on Android and iOS. The AI side was mostly prototypes such as RAG, tool calling and generative UI, we
+              did 3 to 4 of them in two months to see which direction works.
             </p>
-            <ul className="points">
-              <li>
-                Prototyped tool-calling and text-to-action workflows that turn a natural-language request into a
-                structured product action, and a block-based generative UI where agent output maps to reusable components.
-              </li>
-              <li>Prototyped RAG and vector retrieval to ground agents in user and product context.</li>
-              <li>
-                Delivered <strong>3 to 4 working prototypes in two months</strong> so the team could test directions
-                before committing.
-              </li>
-            </ul>
           </Entry>
 
           <Entry
@@ -368,38 +255,15 @@ const Home: NextPage = () => {
             when="2021 to Sep 2023"
           >
             <p className="story">
-              Where I learned to ship for someone else. I built production TypeScript, React and mobile features for
-              fintech and consumer clients, working directly with each client on what they needed.
+              This was client work, so fintech and consumer apps for different teams, mostly React, React Native and
+              TypeScript. I was talking to the clients directly as well.
             </p>
           </Entry>
         </section>
 
-        <section id="path" aria-labelledby="path-title">
-          <h2 id="path-title">Product, founding, forward</h2>
-          <p className="section-intro">
-            Every step put me closer to the people who have the problem. Forward deployed is where that line leads.
-          </p>
-          <ol className="path">
-            {path.map((step) => (
-              <li key={step.word} className={step.next ? "path-next" : undefined}>
-                <h3 className="path-word">{step.word}</h3>
-                <p className="path-when">{step.when}</p>
-                <ul className="path-roles">
-                  {step.roles.map((role) => (
-                    <li key={role.title}>
-                      <b>{role.title}</b>, {role.company}
-                    </li>
-                  ))}
-                </ul>
-                <p className="path-note">{step.note}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-
         <section id="projects" aria-labelledby="projects-title">
           <h2 id="projects-title">Projects</h2>
-          <p className="section-intro">Built on my own, mostly backend and agents. All of them are on GitHub.</p>
+          <p className="section-intro">Things I built on my own, the code is on GitHub.</p>
 
           <ul className="projects">
             {projects.map((project) => (
@@ -423,7 +287,7 @@ const Home: NextPage = () => {
       </main>
 
       <footer>
-        <span>© 2026 Darshan Ponikar</span>
+        <span>© 2027 Darshan Ponikar</span>
         <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
       </footer>
     </>
