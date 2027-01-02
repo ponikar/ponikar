@@ -2,6 +2,7 @@ import type { NextPage } from "next";
 import Head from "next/head";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import Footer from "../src/components/Footer";
 
 const EMAIL = "itsponikar@gmail.com";
 
@@ -307,10 +308,7 @@ const Home: NextPage = () => {
         </section>
       </main>
 
-      <footer>
-        <span>© 2027 Darshan Ponikar</span>
-        <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-      </footer>
+      <Footer />
     </>
   );
 };
