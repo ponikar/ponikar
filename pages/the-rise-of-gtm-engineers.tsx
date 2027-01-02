@@ -4,8 +4,38 @@ import Link from "next/link";
 import Footer from "../src/components/Footer";
 
 const TITLE = "The Rise of GTM Engineers";
-const SUMMARY = "In this blog, I will try to articulate why this is a good time to expand your knowledge beyond engineering, and how you can leverage your technical skills to help companies increase their revenue.";
-const URL = "https://ponikar.com/the-rise-of-gtm-engineers";
+const SUMMARY =
+  "A GTM engineer sits between sales and engineering — using the right technique, spotting patterns, and helping reps achieve their goals.";
+const SITE = "https://www.ponikar.com";
+const URL = `${SITE}/the-rise-of-gtm-engineers`;
+const IMAGE = `${SITE}/og/the-rise-of-gtm-engineers.png`;
+const PUBLISHED = "2027-01-02";
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${SITE}/#person`,
+      name: "Darshan Ponikar",
+      url: SITE,
+      sameAs: ["https://www.linkedin.com/in/ponikar", "https://github.com/ponikar"],
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": `${URL}#post`,
+      headline: TITLE,
+      description: SUMMARY,
+      image: IMAGE,
+      datePublished: PUBLISHED,
+      dateModified: PUBLISHED,
+      inLanguage: "en",
+      mainEntityOfPage: URL,
+      author: { "@id": `${SITE}/#person` },
+      publisher: { "@id": `${SITE}/#person` },
+    },
+  ],
+};
 
 type Section = { heading?: string; paragraphs: string[]; list?: string[] };
 
@@ -21,7 +51,7 @@ const sections: Section[] = [
     heading: "What is GTM?",
     paragraphs: [
       "Let's first understand what GTM is. It stands for Go-to-Market. In simple words, it's a plan or strategy for the sales department of a B2B company to find the right customers for their product.",
-      "It first starts with ICP – idle customer profile. Someone who fits your criteria for the product and who you could possibly sell to.",
+      "It first starts with ICP – ideal customer profile. Someone who fits your criteria for the product and who you could possibly sell to.",
       "E.g., if you are helping a company hire good engineers:",
       "Your ICP would be someone who has raised at least a pre-seed or Series A round, is either building a software product or doing AI research, and wants to increase their headcount by X.",
       "Once you define your ICP, the next step is reaching out to them. There are basically two ways you can get customers:",
@@ -36,14 +66,14 @@ const sections: Section[] = [
     paragraphs: [
       "There's an entire sales lifecycle involved, from the first touchpoint to onboarding them, and finally ensuring whether their requirements are fulfilled or not.",
       "This lifecycle can be lengthy or short depending on the product itself, and at each step there are people involved to ensure it moves to the next stage.",
-      "Companies often hire roles like SDRs (Sales Representative), Account Manager (AM), and Customer Success Manager to ensure each part of the pipeline stays smooth.",
+      "Companies often hire roles like SDRs (Sales Development Representative), Account Manager (AM), and Customer Success Manager to ensure each part of the pipeline stays smooth.",
       "Although this blog is focused on GTM engineering, it's part of the larger sales pipeline — without understanding that, you won't have much idea what's going on.",
     ],
   },
   {
     heading: "What is GTM engineering?",
     paragraphs: [
-      "Clay coined this term, GTM Engineering, back in 2024. In simple words, it's someone who has technical expertise and understands sales, and ensures the entire lifecycle stays proactive by building automations — ensuring salespeople contact prospects at the right time with the right information.",
+      "Clay coined this term, GTM Engineering, back in 2023. In simple words, it's someone who has technical expertise and understands sales, and ensures the entire lifecycle stays proactive by building automations — ensuring salespeople contact prospects at the right time with the right information.",
       "It involves steps like enrichment, automation workflows, data cleanup, keeping the CRM up to date, observing the entire sales pipeline, and clearly communicating with sales and growth teams to get rid of their bottlenecks.",
       "In simple words, you are responsible for optimizing the flow and making sure you scale that flow with as little headcount as possible — there's no one-size-fits-all solution. That's why it always starts with figuring out what sales playbook they currently have.",
     ],
@@ -93,9 +123,25 @@ const RiseOfGtmEngineers: NextPage = () => (
       <meta property="og:description" content={SUMMARY} />
       <meta property="og:type" content="article" />
       <meta property="og:url" content={URL} />
+      <meta property="og:site_name" content="Darshan Ponikar" />
+      <meta property="og:image" content={IMAGE} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content={TITLE} />
+      <meta property="article:published_time" content={PUBLISHED} />
+      <meta property="article:author" content="Darshan Ponikar" />
+      <meta name="author" content="Darshan Ponikar" />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content={TITLE} />
+      <meta name="twitter:description" content={SUMMARY} />
+      <meta name="twitter:image" content={IMAGE} />
       <meta name="viewport" content="width=device-width, initial-scale=1" />
       <link rel="canonical" href={URL} />
       <link rel="icon" href="/favicon.png" />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
     </Head>
 
     <main>
@@ -104,7 +150,9 @@ const RiseOfGtmEngineers: NextPage = () => (
       </Link>
       <article className="post">
         <h1 className="page-title">{TITLE}</h1>
-        <p className="post-meta">2 January 2027</p>
+        <p className="post-meta">
+          <time dateTime={PUBLISHED}>2 January 2027</time>
+        </p>
         {sections.map((section) => (
           <div className="post-section" key={section.heading ?? "intro"}>
             {section.heading ? <h2>{section.heading}</h2> : null}
