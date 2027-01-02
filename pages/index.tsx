@@ -1,5 +1,6 @@
 import type { NextPage } from "next";
 import Head from "next/head";
+import Link from "next/link";
 import type { ReactNode } from "react";
 
 const EMAIL = "itsponikar@gmail.com";
@@ -282,6 +283,26 @@ const Home: NextPage = () => {
                 </div>
               </li>
             ))}
+          </ul>
+        </section>
+
+        <section id="blog" aria-labelledby="blog-title">
+          <h2 id="blog-title">Blog</h2>
+          <ul className="projects">
+            <li>
+              <div className="project-head">
+                <h3>
+                  <Link href="/the-rise-of-gtm-engineers">
+                    <a>The Rise of GTM Engineers</a>
+                  </Link>
+                </h3>
+                <p>Jan 2027</p>
+              </div>
+              <p className="project-text">
+                Why this is a good time to expand your knowledge beyond engineering, and how you can leverage your technical
+                skills to help companies increase their revenue.
+              </p>
+            </li>
           </ul>
         </section>
       </main>
